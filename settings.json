@@ -13,5 +13,18 @@
     "allow": [
       "Bash(chmod +x *)"
     ]
+  },
+  "_comment": "Session notes: after each turn, append the last user prompt and Claude reply to ~/.claude/session-notes/<session-id>.md (no model call)",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/custom-settings/claude-config/hooks/session-notes.sh\""
+          }
+        ]
+      }
+    ]
   }
 }
