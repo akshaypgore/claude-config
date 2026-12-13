@@ -1,0 +1,15 @@
+{
+  "_comment": "Shell script constraints: ask before running scripts, allow chmod +x",
+  "permissions": {
+    "ask": [
+      "Bash(./*.sh)",
+      "Bash(./*)",
+      "Bash(bash *)",
+      "Bash(sh *)",
+      "Bash(zsh *)"
+    ],
+    "allow": [
+      "Bash(chmod +x *)"
+    ]
+  }
+}

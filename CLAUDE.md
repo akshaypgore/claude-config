@@ -16,9 +16,33 @@ A personal Claude Code configuration repo, not an application. It holds the user
 - `install.sh` is the only executable logic. It symlinks `CLAUDE.md`, `settings.json`, `commands`, and `agents` into `~/.claude/`, and links each folder in `skills/` as `~/.claude/skills/<name>`. Edits made here take effect in `~/.claude/` immediately, because the links point back into this repo.
 - `~/.claude/skills/` is a real directory, not a link. It also holds `synced/`, which is managed by a sync process and is not part of this repo. Never replace `~/.claude/skills/` with a link to this repo's `skills/`.
 - `install.sh` skips any destination that already exists as a real file or directory, rather than nesting a link inside it.
-- `CLAUDE.md`, `settings.json`, `skills/`, `commands/`, and `agents/` are currently empty. Don't assume a convention for their contents without asking.
+- `settings.json`, `skills/`, `commands/`, and `agents/` are currently empty. Don't assume a convention for their contents without asking.
 
 ## Git
 
-- The repo has no commits yet; `master` is the current branch. All files are untracked.
+- The default branch is `master`. There is no `main` branch.
 - `.gitignore` and `README.md` are empty.
+
+## Global Instructions
+
+This repo is the global-instructions repo itself, not a separate project. These rules apply in every Claude Code session. The empty Kubernetes, Docker, and Terraform sections are intentional placeholders.
+
+### Communication
+- Be concise. Explain commands before execution
+
+### Shell Scripts
+- If a bash script was already present or not authored by you, run `chmod +x` on it. Making it executable is allowed; running it still needs approval.
+- For shell scripts, always ask for permission before executing. This is a default deny.
+
+### Kubernetes
+
+### Docker
+
+### Terraform
+
+### Safety
+- Never run `kubectl delete`, `terraform apply`, or `helm uninstall` without asking the user for confirmation first.
+
+### Settings
+- When you add a block to `settings.json`, give it a labeled header using a `"_comment"` key placed directly above the block. JSON has no comments, so this key is the header.
+
