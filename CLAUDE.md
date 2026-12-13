@@ -22,6 +22,7 @@ A personal Claude Code configuration repo, not an application. It holds the user
 
 - The default branch is `master`. There is no `main` branch.
 - `.gitignore` and `README.md` are empty.
+- Do not add "Co-Authored-By: Claude" or "Generated with Claude Code" to commit messages or PR descriptions.
 
 ## Global Instructions
 
