@@ -1,7 +1,7 @@
 {
   "_comment_attribution": "Git: no Co-Authored-By trailer in commits or PRs, for all repos",
   "includeCoAuthoredBy": false,
-  "_comment": "Shell script constraints: ask before running scripts, allow chmod +x",
+  "_comment_shell_scripts": "Shell script constraints: ask before running scripts, allow chmod +x",
   "permissions": {
     "ask": [
       "Bash(./*.sh)",

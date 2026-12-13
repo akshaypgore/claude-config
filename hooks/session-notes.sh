@@ -47,7 +47,8 @@ fi
   printf '**Claude:**\n\n%s\n' "$last_assistant"
 } >>"$out"
 
-# Keep only the current session's notes: delete notes from earlier sessions.
-find "$dir" -maxdepth 1 -type f -name '*.md' ! -name "$session_id.md" -delete
+# Delete other sessions' notes that have been idle for 24 hours (1440 minutes).
+# Active sessions write on every turn, so their files stay fresh and are kept.
+find "$dir" -maxdepth 1 -type f -name '*.md' ! -name "$session_id.md" -mmin +1440 -delete
 
 exit 0

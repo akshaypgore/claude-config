@@ -34,7 +34,7 @@ This repo is the global-instructions repo itself, not a separate project. These 
 ### Shell Scripts
 - If a bash script was already present or not authored by you, run `chmod +x` on it. Making it executable is allowed; running it still needs approval.
 - For shell scripts, always ask for permission before executing. This is a default deny.
-- Exception: `hooks/session-notes.sh` runs as the `Stop` hook. It does not need approval and may run in auto mode. Do not ask before it runs. This includes its step that deletes notes from earlier sessions, which runs automatically without confirmation.
+- Exception: `hooks/session-notes.sh` runs as the `Stop` hook. It does not need approval and may run in auto mode. Do not ask before it runs. This includes its step that deletes other sessions' notes idle for over 24 hours, which runs automatically without confirmation.
 
 ### Kubernetes
 

@@ -25,4 +25,8 @@ To add a skill, create `skills/<name>/SKILL.md` in this repo and rerun `./instal
 
 - **`CLAUDE.md`**: preferences and communication style, such as "be concise" or "explain commands before running them."
 - **`settings.json`**: concrete, enforceable rules, such as permission blocks. Each block gets a `"_comment"` header above it.
-- **`hooks/session-notes.sh`**: a `Stop` hook, wired in `settings.json`. After each turn it appends the latest user prompt and Claude's reply to `~/.claude/session-notes/<session-id>.md`, and deletes notes from earlier sessions, so only the current session's notes are kept. It makes no model call, so it uses no tokens. The notes survive if a session is killed, though the turn still running at that moment is lost. Claude Code also keeps full transcripts under `~/.claude/projects/`, so `claude --resume` works too. The hook runs from the repo path directly, so `install.sh` does not need to link it.
+- **`hooks/session-notes.sh`**: a `Stop` hook, wired in `settings.json`. After each turn it appends the latest user prompt and Claude's reply to `~/.claude/session-notes/<session-id>.md`, and deletes other sessions' notes that have been idle for 24 hours, so active sessions keep their notes. It makes no model call, so it uses no tokens. The notes survive if a session is killed, though the turn still running at that moment is lost. Claude Code also keeps full transcripts under `~/.claude/projects/`, so `claude --resume` works too. The hook runs from the repo path directly, so `install.sh` does not need to link it.
+
+## Notes
+
+- Session notes deletion uses a 24-hour idle rule, so open sessions do not delete each other's notes.
