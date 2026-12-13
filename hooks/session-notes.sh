@@ -21,10 +21,16 @@ last_user=$(jq -rs '
     | if type == "string" then . else ((. // []) | map(select(.type == "text") | .text) | join("\n")) end
     | select(. != null and . != "")] | last // ""' "$transcript")
 
-# Last assistant text.
-last_assistant=$(jq -rs '
-  [.[] | select(.type == "assistant")
-    | ((.message.content // []) | map(select(.type == "text") | .text) | join("\n"))] | last // ""' "$transcript")
+# Current turn's reply. Newer Claude Code sends it in the hook input; the
+# transcript can still hold the previous turn's reply when the hook runs.
+# Fall back to the transcript only if the field is missing.
+if [[ $(jq -r 'has("last_assistant_message")' <<<"$input") == true ]]; then
+  last_assistant=$(jq -r '.last_assistant_message // ""' <<<"$input")
+else
+  last_assistant=$(jq -rs '
+    [.[] | select(.type == "assistant")
+      | ((.message.content // []) | map(select(.type == "text") | .text) | join("\n"))] | last // ""' "$transcript")
+fi
 
 # Keep each entry bounded.
 last_user=${last_user:0:8000}
@@ -40,5 +46,8 @@ fi
   printf '**User:**\n\n%s\n\n' "$last_user"
   printf '**Claude:**\n\n%s\n' "$last_assistant"
 } >>"$out"
+
+# Keep only the current session's notes: delete notes from earlier sessions.
+find "$dir" -maxdepth 1 -type f -name '*.md' ! -name "$session_id.md" -delete
 
 exit 0
